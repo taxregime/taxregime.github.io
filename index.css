@@ -1,0 +1,41 @@
+body {
+    background-color: #f4f7f6;
+    padding-top: 50px;
+}
+
+.calculator-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.form-label {
+    font-weight: 600;
+    color: #495057;
+}
+
+.input-group-text {
+    background-color: #e9ecef;
+    font-weight: bold;
+}
+
+.btn-check:checked+.btn-outline-primary {
+    background-color: #0d6efd;
+    color: white;
+}
+
+/* Add a slight distinction for the yearly section */
+.mt-4 {
+    margin-top: 1.5rem !important;
+}
+
+.deduction-input:focus {
+    border-color: #7e4555;
+    /* Using a sophisticated mauve accent */
+    box-shadow: 0 0 0 0.25-rem rgba(126, 69, 85, 0.25);
+}
+
+.input-group-text {
+    min-width: 45px;
+    justify-content: center;
+}

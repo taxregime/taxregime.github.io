@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary & Contribution Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="index.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card calculator-card p-4">
+                    <h3 class="text-center mb-4">Payroll Input</h3>
+
+                    <form id="payrollForm">
+                        <div class="mb-4">
+                            <label for="monthlySalary" class="form-label">Monthly Gross Salary</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input min="0" type="number" class="form-control" id="monthlySalary"
+                                    placeholder="e.g. 5000">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="basicPercentage" class="form-label">Basic Salary %</label>
+                            <div class="input-group">
+                                <input min="0" type="number" class="form-control" id="basicPercentage" value="50">
+                                <span class="input-group-text">%</span>
+                            </div>
+                            <small class="text-muted">Commonly 40% to 50% of Gross</small>
+                        </div>
+
+                        <hr>
+
+                        <div class="mb-4">
+                            <label class="form-label d-block">Employer PF</label>
+                            <div class="btn-group mb-2" role="group">
+                                <input type="radio" class="btn-check" name="employerPFType" id="empPF_pct"
+                                    value="percentage" checked>
+                                <label class="btn btn-outline-primary btn-sm" for="empPF_pct">Percentage</label>
+
+                                <input min="0" max="1800" type="radio" class="btn-check" name="employerPFType" id="empPF_fix"
+                                    value="fixed">
+                                <label class="btn btn-outline-primary btn-sm" for="empPF_fix">Fixed</label>
+                            </div>
+                            <div class="input-group">
+                                <input min="0" max="12" type="number" value="12" class="form-control" id="employerPFValue"
+                                    placeholder="Value">
+                                <span class="input-group-text" id="employerPFAddon">%</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label d-block">Employee PF</label>
+                            <div class="btn-group mb-2" role="group">
+                                <input type="radio" class="btn-check" name="employeePFType" id="eePF_pct"
+                                    value="percentage" checked>
+                                <label class="btn btn-outline-primary btn-sm" for="eePF_pct">Percentage</label>
+
+                                <input min="0" max="1800" type="radio" class="btn-check" name="employeePFType" id="eePF_fix"
+                                    value="fixed">
+                                <label class="btn btn-outline-primary btn-sm" for="eePF_fix">Fixed</label>
+                            </div>
+                            <div class="input-group">
+                                <input min="0" max="12" type="number" value="12" class="form-control" id="employeePFValue"
+                                    placeholder="Value">
+                                <span class="input-group-text" id="employeePFAddon">%</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="npsAddon" class="form-label">NPS(%age)</label>
+                            <div class="input-group">
+                                <input min="0" max="14" value="14" type="number" class="form-control" id="npsAddon"
+                                    placeholder="e.g. 10">
+                                    <span class="input-group-text" id="npsdAddon">%</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="otherincome" class="form-label">Other Income(if any)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input min="0" type="number" class="form-control" id="otherincome"
+                                    placeholder="e.g. 5000">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="hraprovided" class="form-label">HRA provided(Monthly)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input min="0" type="number" class="form-control" id="hraprovided"
+                                    placeholder="e.g. 5000">
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+                <div class="card calculator-card p-4 mt-4">
+                    <h3 class="text-center mb-4">Standard Deductions (Yearly)</h3>
+                    <div id="deductionsForm">
+
+                        <div class="mb-3">
+                            <label for="80c" class="form-label">Section 80C</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input min="0" type="number" class="form-control deduction-input" id="deduction80C"
+                                    placeholder="ELSS, LIC, PPF, etc.">
+                            </div>
+                            <small class="text-muted">Max limit 1.5L</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="medicalInsurance" class="form-label">Medical Insurance (80D)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input min="0" type="number" class="form-control deduction-input" id="medicalInsurance"
+                                    placeholder="Self, Spouse, Children & Parents">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="homeLoan" class="form-label">Home Loan Interest (Section 24)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input min="0" type="number" class="form-control deduction-input" id="homeLoan"
+                                    placeholder="Yearly interest paid">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="npsYearly" class="form-label">Additional NPS (80CCD 1B)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input min="0" type="number" class="form-control deduction-input" id="npsYearly"
+                                    placeholder="Additional voluntary NPS">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="hraYearly" class="form-label">House Rent Allowance (HRA)</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input min="0" type="number" class="form-control deduction-input" id="hraYearly"
+                                    placeholder="Yearly Rent Paid / HRA Exemption">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="card calculator-card p-4 mt-4">
+                    <h3 class="text-center mb-4">Flexible Components(Monthly)</h3>
+                    <div id="deductionsForm">
+
+                        <div class="mb-3">
+                            <label for="foodcoupon" class="form-label">Food Coupons</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input min="0" type="number" class="form-control deduction-input" id="foodcoupon"
+                                    placeholder="Sodexo">
+                            </div>
+                            <small class="text-muted">Max limit usually ₹2200 - ₹8800</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="cardriver" class="form-label">Car/Driver</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input min="0" type="number" class="form-control deduction-input" id="cardriver"
+                                    placeholder="Car, Driver Reimbursement">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="anyOtherReimbursement" class="form-label">Any other Reimbursement</label>
+                            <div class="input-group">
+                                <span class="input-group-text">₹</span>
+                                <input min="0" type="number" class="form-control deduction-input"
+                                    id="anyOtherReimbursement" placeholder="Any Other Monthly Reimbursement">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-grid gap-2 mt-4">
+                    <button type="button" id="calculateTaxBtn" class="btn btn-primary btn-lg shadow-sm">
+                        <i class="bi bi-calculator me-2"></i>Calculate Total Tax
+                    </button>
+                </div>
+
+                <div id="resultArea" class="mt-4 d-none">
+                    <div class="card calculator-card border-0 shadow-lg">
+                        <div class="card-header bg-dark text-white text-center py-3">
+                            <h4 class="mb-0">Tax Comparison (FY 2026-27)</h4>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th class="ps-4">Component</th>
+                                            <th class="text-center">Old Regime</th>
+                                            <th class="text-center">New Regime</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td class="ps-4">Yearly Salary (CTC)</td>
+                                            <td class="text-center" id="yearlySalaryOld">₹0</td>
+                                            <td class="text-center" id="yearlySalaryNew">₹0</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="ps-4">Standard Deduction</td>
+                                            <td class="text-center text-danger">₹50,000</td>
+                                            <td class="text-center text-danger">₹75,000</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="ps-4">Deductions (80C, 80D, etc.)</td>
+                                            <td class="text-center text-danger" id="deductionsOld">₹0</td>
+                                            <td class="text-center text-muted">-Not Applicable-</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="ps-4">Flexible Components (HRA, etc.)</td>
+                                            <td class="text-center text-danger" id="flexiOld">₹0</td>
+                                            <td class="text-center text-muted">-Not Applicable-</td>
+                                        </tr>
+                                        <tr class="table-secondary fw-bold">
+                                            <td class="ps-4">Yearly Taxable Salary</td>
+                                            <td class="text-center" id="taxableSalaryOld">₹0</td>
+                                            <td class="text-center" id="taxableSalaryNew">₹0</td>
+                                        </tr>
+                                        <tr class="table-light fw-bolder fs-5">
+                                            <td class="ps-4">Estimated Tax Payable</td>
+                                            <td class="text-center text-primary" id="taxOld">₹0</td>
+                                            <td class="text-center text-primary" id="taxNew">₹0</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-footer text-center py-3 bg-white">
+                            <span id="bestRegimeMsg" class="badge bg-success p-2 fs-6"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="index.js"></script>
+</body>
+
+</html>
